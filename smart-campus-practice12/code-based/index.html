@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Smart Campus — Room Availability Checker (code-based)</title>
+  <style>
+    :root { --ok:#137333; --bad:#b3261e; --warn:#8a5a00; --line:#d9dde3; --muted:#5f6670; }
+    * { box-sizing: border-box; }
+    body { margin:0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background:#f6f7f9; color:#1d2127; }
+    main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { font-size: 1.5rem; margin: 0 0 4px; }
+    .sub { color: var(--muted); margin: 0 0 20px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:16px; }
+    form { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display:flex; flex-direction:column; gap:6px; font-weight:600; font-size:.92rem; }
+    input[type=datetime-local], input[type=number] { font: inherit; padding:9px 10px; border:1px solid var(--line); border-radius:8px; }
+    .check { flex-direction:row; align-items:center; gap:8px; font-weight:500; grid-column: 1 / -1; }
+    button { grid-column: 1 / -1; font: inherit; font-weight:600; padding:11px; border:0; border-radius:8px; background:#1a56db; color:#fff; cursor:pointer; }
+    #result { border-left:5px solid var(--line); }
+    #result.ok { border-left-color: var(--ok); } #result.bad { border-left-color: var(--bad); } #result.err { border-left-color: var(--warn); }
+    #decision { font-size:1.25rem; font-weight:700; margin:0 0 4px; }
+    .ok #decision { color:var(--ok); } .bad #decision { color:var(--bad); } .err #decision { color:var(--warn); }
+    code { background:#eef0f3; padding:1px 6px; border-radius:4px; }
+    table { width:100%; border-collapse: collapse; font-size:.92rem; }
+    th, td { text-align:left; padding:7px 6px; border-bottom:1px solid var(--line); }
+    @media (max-width: 520px) { form { grid-template-columns: 1fr; } h1 { font-size:1.25rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Smart Campus — Room B-204 (fictional)</h1>
+  <p class="sub">Code-based track · Practice #12 · fictional data only, no login, no real bookings</p>
+
+  <section class="card">
+    <form id="form" novalidate>
+      <label>Start time
+        <input id="start" type="datetime-local" required>
+      </label>
+      <label>Duration (minutes, 1–120)
+        <input id="duration" type="number" min="1" max="120" step="1" value="60" required>
+      </label>
+      <label class="check"><input id="blocked" type="checkbox"> Room is blocked (maintenance)</label>
+      <button type="submit">Check availability</button>
+    </form>
+  </section>
+
+  <section class="card" id="result" aria-live="polite">
+    <p id="decision">—</p>
+    <p id="message">Enter a start time and duration, then press “Check availability”.</p>
+    <p>Reason code: <code id="reason">—</code></p>
+  </section>
+
+  <section class="card">
+    <strong>Existing bookings (read-only)</strong>
+    <table><thead><tr><th>ID</th><th>Title</th><th>Start</th><th>End</th></tr></thead><tbody id="bookings"></tbody></table>
+  </section>
+</main>
+<script src="src/rules.js"></script>
+<script src="src/ui.js"></script>
+</body>
+</html>

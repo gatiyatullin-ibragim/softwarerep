@@ -1,0 +1,14 @@
+ok 1 - T1 valid free interval -> Available
+ok 2 - T2 overlap with existing booking -> Unavailable
+ok 3 - T3 blocked room -> Unavailable
+ok 4 - T4 duration = 0 -> validation error
+ok 5 - T5 duration = 121 -> validation error
+ok 6 - T6 past start time -> validation error
+ok 7 - T7 adjacent non-overlapping interval -> Available
+ok 8 - T8 booking data unchanged after checks
+ok 9 - X1 empty / non-numeric / fractional duration -> validation error
+ok 10 - X2 invalid start -> validation error
+ok 11 - X3 duration = 120 boundary -> allowed
+# tests 11
+# pass 11
+# fail 0

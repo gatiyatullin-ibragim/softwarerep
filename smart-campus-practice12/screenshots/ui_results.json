@@ -1,0 +1,41 @@
+{
+ "T1": {
+  "decision": "Available",
+  "reason": "OK_FREE",
+  "message": "Available: the room is free for the selected interval."
+ },
+ "T2": {
+  "decision": "Unavailable",
+  "reason": "OVERLAP",
+  "message": "Unavailable: overlaps \"Study group A\" (09:00–10:30)."
+ },
+ "T3": {
+  "decision": "Unavailable",
+  "reason": "ROOM_BLOCKED",
+  "message": "Unavailable: the room is blocked (maintenance/closed)."
+ },
+ "T4": {
+  "decision": "Invalid input",
+  "reason": "ERR_DURATION_RANGE",
+  "message": "Duration must be between 1 and 120 minutes."
+ },
+ "T5": {
+  "decision": "Invalid input",
+  "reason": "ERR_DURATION_RANGE",
+  "message": "Duration must be between 1 and 120 minutes."
+ },
+ "T6": {
+  "decision": "Invalid input",
+  "reason": "ERR_START_IN_PAST",
+  "message": "Start time must be in the future."
+ },
+ "T7": {
+  "decision": "Available",
+  "reason": "OK_FREE",
+  "message": "Available: the room is free for the selected interval."
+ },
+ "T8": {
+  "bookings_unchanged": true
+ },
+ "console_errors": []
+}
